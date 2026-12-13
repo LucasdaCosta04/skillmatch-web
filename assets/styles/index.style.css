@@ -2,7 +2,8 @@
  * SkillMatch Web — folha de estilos única.
  * Mobile-first, layout exclusivamente em Flexbox.
  * Tokens de tema em :root (claro) e [data-theme="dark"] (escuro).
- * Sem data-theme definido, segue prefers-color-scheme.
+ * O data-theme é definido antes da primeira pintura por tema-inicial.js
+ * (tema salvo ou preferência do sistema).
  */
 
 /* ==========================================================================
@@ -88,38 +89,6 @@
 
   --skeleton: #18181B;
   --skeleton-brilho: #27272A;
-}
-
-/* Sem escolha explícita: segue o sistema (evita flash antes do JS). */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-
-    --fundo: #09090B;
-    --superficie: #111113;
-    --superficie-sutil: #18181B;
-    --texto: #FAFAFA;
-    --texto-secundario: #A1A1AA;
-    --borda: #27272A;
-    --borda-forte: #3F3F46;
-
-    --acento-hover: #3B82F6;
-    --acento-texto: #60A5FA;
-    --acento-sutil: #172554;
-
-    --erro: #F87171;
-    --erro-sutil: #2A1215;
-
-    --alta-texto: #4ADE80;
-    --alta-fundo: #052E16;
-    --media-texto: #FACC15;
-    --media-fundo: #2A1F05;
-    --baixa-texto: #A1A1AA;
-    --baixa-fundo: #18181B;
-
-    --skeleton: #18181B;
-    --skeleton-brilho: #27272A;
-  }
 }
 
 /* ==========================================================================
@@ -295,27 +264,50 @@ main:focus {
   height: 1.75rem;
 }
 
-.navegacao__lista {
+/* Abas: ocupam a altura do cabeçalho; a ativa recebe um traço inferior
+   na cor de destaque, alinhado à borda do cabeçalho. */
+.navegacao {
   display: flex;
-  gap: var(--esp-1);
-  list-style: none;
+  align-self: stretch;
 }
 
-.navegacao__link {
+.abas {
+  display: flex;
+  align-items: stretch;
+  gap: var(--esp-1);
+}
+
+.aba {
   display: flex;
   align-items: center;
+  justify-content: center;
+  min-width: var(--alvo-toque);
   min-height: var(--alvo-toque);
+  margin-bottom: -1px; /* sobrepõe a borda do cabeçalho */
   padding-inline: var(--esp-3);
+  background: transparent;
   color: var(--texto-secundario);
   font-size: 0.9375rem;
-  text-decoration: none;
-  border-radius: var(--raio);
-  transition: color var(--transicao), background-color var(--transicao);
+  font-weight: 500;
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 0 -2px 0 transparent;
+  cursor: pointer;
+  transition: color var(--transicao), box-shadow var(--transicao), background-color var(--transicao);
 }
 
-.navegacao__link:hover {
+.aba:hover {
   color: var(--texto);
-  background: var(--superficie-sutil);
+}
+
+.aba[aria-selected="true"] {
+  color: var(--texto);
+  box-shadow: inset 0 -2px 0 var(--acento-texto);
+}
+
+.aba:focus-visible {
+  outline-offset: -2px;
+  border-radius: var(--raio) var(--raio) 0 0;
 }
 
 .botao-icone {
@@ -364,6 +356,8 @@ main {
   flex-direction: column;
   gap: var(--esp-2);
   max-width: 42rem;
+  margin-inline: auto;
+  text-align: center;
 }
 
 .intro__titulo {
@@ -379,21 +373,27 @@ main {
   font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
 }
 
+/* Um painel de aba visível por vez, centralizado. */
 .layout {
   display: flex;
   flex-direction: column;
-  gap: var(--esp-6);
+  align-items: center;
 }
 
-.layout__lateral,
-.layout__principal {
+.painel-aba {
+  width: 100%;
   min-width: 0;
 }
 
-.layout__principal {
+.painel-aba--perfil {
+  max-width: 36rem; /* formulário legível, sem linhas longas */
+}
+
+.painel-aba--vagas {
   display: flex;
   flex-direction: column;
   gap: var(--esp-6);
+  max-width: 64rem; /* duas colunas de cards no desktop */
 }
 
 /* ==========================================================================
@@ -932,7 +932,8 @@ select.campo__controle {
 
 @media (min-width: 40rem) { /* 640px */
   .filtros {
-    flex: 0 1 auto;
+    flex: 0 1 24rem;
+    flex-wrap: nowrap;
   }
 
   .lista-vagas > li,
@@ -948,21 +949,6 @@ select.campo__controle {
 }
 
 @media (min-width: 64rem) { /* 1024px */
-  .layout {
-    flex-direction: row;
-    align-items: flex-start;
-  }
-
-  .layout__lateral {
-    flex: 0 0 22rem;
-    position: sticky;
-    top: 4.5rem;
-  }
-
-  .layout__principal {
-    flex: 1 1 0;
-  }
-
   .formulario__acoes {
     position: static;
     margin: 0;
@@ -972,12 +958,6 @@ select.campo__controle {
 
   .resumo__bloco--largo {
     flex-basis: 100%;
-  }
-}
-
-@media (min-width: 80rem) { /* 1280px */
-  .layout__lateral {
-    flex-basis: 24rem;
   }
 }
 

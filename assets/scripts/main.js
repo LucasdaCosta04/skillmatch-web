@@ -152,23 +152,29 @@ async function iniciarCarga() {
 // ---------------------------------------------------------------------------
 
 /** @returns {boolean} Se o tema escuro está visualmente ativo. */
-function escuroEfetivo(tema) {
-  return tema ? tema === "dark" : Boolean(consultaEscuro?.matches);
+/**
+ * Tema efetivo: o salvo (válido) ou, sem preferência, o do sistema. É a
+ * mesma regra de `tema-inicial.js`, então na carga o valor não muda.
+ * @returns {"light" | "dark"}
+ */
+function temaEfetivo() {
+  return carregarTema() ?? (consultaEscuro?.matches ? "dark" : "light");
 }
 
 function iniciarTema() {
-  const tema = carregarTema();
-  ui.aplicarTema(tema, escuroEfetivo(tema));
+  const tema = temaEfetivo();
+  ui.aplicarTema(tema, tema === "dark");
 
   // Sem preferência salva, acompanha mudanças do sistema.
   consultaEscuro?.addEventListener?.("change", () => {
-    const atual = carregarTema();
-    if (!atual) ui.aplicarTema(null, escuroEfetivo(null));
+    if (carregarTema()) return;
+    const tema = temaEfetivo();
+    ui.aplicarTema(tema, tema === "dark");
   });
 }
 
 function alternarTema() {
-  const novo = escuroEfetivo(document.documentElement.dataset.theme ?? carregarTema()) ? "light" : "dark";
+  const novo = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   salvarTema(novo);
   ui.aplicarTema(novo, novo === "dark");
 }
@@ -191,7 +197,11 @@ function aoEnviarPerfil(evento) {
   estado.perfil = perfil;
   salvarPerfil(perfil); // falha de storage não impede a análise
 
-  if (estado.carga === "sucesso") {
+  // Exibe a aba Vagas mesmo se a carga ainda estiver em andamento ou com
+  // erro: o usuário vê o estado correspondente (carregando/erro).
+  const pronto = estado.carga === "sucesso";
+  ui.alternarAba("vagas", { focar: !pronto });
+  if (pronto) {
     executarAnalise();
     ui.focarResumo();
   }
@@ -201,9 +211,37 @@ function aoLimparPerfil() {
   limparPerfil();
   estado.perfil = null;
   estado.resultados = [];
+  ui.alternarAba("perfil"); // antes de limpar: o foco vai para o campo nome
   ui.limparFormulario();
   ui.ocultarResumo();
   if (estado.carga === "sucesso") renderizarOrientacao();
+}
+
+/** @param {MouseEvent} evento */
+function aoClicarAba(evento) {
+  const alvo = /** @type {HTMLElement} */ (evento.target).closest('[role="tab"]');
+  const item = ui.ABAS.find(({ aba }) => aba === alvo);
+  if (item) ui.alternarAba(item.nome);
+}
+
+/**
+ * Teclado no tablist (ativação automática): setas esquerda/direita circulam
+ * entre as abas; Home/End vão para a primeira/última.
+ * @param {KeyboardEvent} evento
+ */
+function aoTeclarAbas(evento) {
+  const total = ui.ABAS.length;
+  const atual = ui.ABAS.findIndex(({ nome }) => nome === ui.abaAtual());
+  const destinos = {
+    ArrowRight: (atual + 1) % total,
+    ArrowLeft: (atual - 1 + total) % total,
+    Home: 0,
+    End: total - 1,
+  };
+  if (!(evento.key in destinos)) return;
+
+  evento.preventDefault();
+  ui.alternarAba(ui.ABAS[destinos[evento.key]].nome, { focar: true });
 }
 
 function registrarEventos() {
@@ -212,6 +250,8 @@ function registrarEventos() {
   ui.elementos.btnTema.addEventListener("click", alternarTema);
   ui.elementos.filtroModalidade.addEventListener("change", renderizarResultados);
   ui.elementos.ordenacao.addEventListener("change", renderizarResultados);
+  ui.elementos.listaAbas.addEventListener("click", aoClicarAba);
+  ui.elementos.listaAbas.addEventListener("keydown", aoTeclarAbas);
 }
 
 // ---------------------------------------------------------------------------
@@ -222,8 +262,11 @@ function iniciar() {
   iniciarTema();
   registrarEventos();
 
+  // Primeira visita: aba Perfil. Com perfil salvo, a análise roda sozinha e
+  // a aba Vagas é exibida.
   estado.perfil = carregarPerfil();
   if (estado.perfil) ui.preencherFormulario(estado.perfil);
+  ui.alternarAba(estado.perfil ? "vagas" : "perfil");
 
   iniciarCarga();
 }
