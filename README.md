@@ -26,6 +26,7 @@ Tudo roda no navegador: sem cadastro, sem servidor e sem enviar dados a terceiro
 - **Carregamento via `fetch`** de `assets/data/vagas.json`, com os estados **carregando** (skeleton), **vazio** e **erro** (com "Tentar novamente"). A estrutura do JSON é validada antes de criar as vagas.
 - **Persistência em `localStorage`** do perfil e do tema. A primeira visita (`null`) e dados corrompidos são tratados sem quebrar a aplicação.
 - **Filtro e ordenação:** por modalidade (remoto, híbrido, presencial) e por compatibilidade ou maior salário, sem novo `fetch`.
+- **Navegação por abas acessível (Perfil/Vagas):** segue o padrão WAI-ARIA Tabs, com setas e Home/End. Uma análise válida leva à aba Vagas e "Limpar meus dados" volta para Perfil.
 - **Tema claro/escuro:** persistido. Sem escolha salva, segue a preferência do sistema.
 - **Acessibilidade e SEO:**
   - HTML semântico com landmarks e um único `h1`;
@@ -59,7 +60,8 @@ skillmatch-web/
 │   │   ├── motor.js            # Regras de negócio puras: Vaga, VagaFrontEnd, cálculo, desempate, recomendação
 │   │   ├── dados.js            # fetch + validação do JSON e persistência segura no localStorage
 │   │   ├── ui.js               # Renderização no DOM (createElement/textContent)
-│   │   └── main.js             # Orquestração: eventos, estados e fluxo da aplicação
+│   │   ├── main.js             # Orquestração: eventos, estados, abas e fluxo da aplicação
+│   │   └── tema-inicial.js     # Aplica o tema antes da primeira pintura (sem flash)
 │   └── styles/index.style.css  # Estilos mobile-first com Flexbox e temas
 ├── docs/arquitetura.md         # Requisitos, regras de negócio, contratos e estratégia de testes
 └── tests/
@@ -137,7 +139,6 @@ Cada funcionalidade é desenvolvida numa `feature/*`, integrada em `develop` com
 - Integração com uma API real de vagas.
 - Exportação do relatório de compatibilidade em PDF.
 - Histórico de análises com comparação da evolução ao longo do tempo.
-- Aplicação do tema salvo antes da primeira pintura, eliminando o flash quando ele difere do tema do sistema.
 - Mover o filtro e a ordenação por salário para `motor.js`, com testes unitários próprios.
 - Testes end-to-end automatizados no navegador.
 
