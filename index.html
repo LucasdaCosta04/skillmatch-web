@@ -15,6 +15,7 @@
   <meta property="og:description" content="Descubra sua compatibilidade com vagas de front-end júnior e o que estudar a seguir.">
   <meta property="og:image" content="./assets/img/logo.svg">
   <link rel="icon" href="./assets/img/logo.svg" type="image/svg+xml">
+  <script src="./assets/scripts/tema-inicial.js"></script>
   <link rel="stylesheet" href="./assets/styles/index.style.css">
   <script type="module" src="./assets/scripts/main.js"></script>
 </head>
@@ -29,10 +30,10 @@
       </a>
 
       <nav class="navegacao" aria-label="Principal">
-        <ul class="navegacao__lista">
-          <li><a class="navegacao__link" href="#perfil">Perfil</a></li>
-          <li><a class="navegacao__link" href="#resultados">Vagas</a></li>
-        </ul>
+        <div id="abas" class="abas" role="tablist" aria-label="Seções do SkillMatch">
+          <button id="aba-perfil" class="aba" type="button" role="tab" aria-selected="true" aria-controls="perfil" tabindex="0">Perfil</button>
+          <button id="aba-vagas" class="aba" type="button" role="tab" aria-selected="false" aria-controls="painel-vagas" tabindex="-1">Vagas</button>
+        </div>
       </nav>
 
       <button id="btn-tema" class="botao-icone" type="button" aria-pressed="false" aria-label="Tema escuro">
@@ -54,7 +55,7 @@
     </section>
 
     <div class="layout">
-      <section id="perfil" class="painel layout__lateral" aria-labelledby="titulo-perfil">
+      <section id="perfil" class="painel painel-aba painel-aba--perfil" role="tabpanel" aria-labelledby="aba-perfil">
         <h2 id="titulo-perfil" class="painel__titulo">Seu perfil</h2>
         <p class="painel__nota">
           <svg class="icone icone--inline" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
@@ -106,7 +107,7 @@
         </form>
       </section>
 
-      <div class="layout__principal">
+      <div id="painel-vagas" class="painel-aba painel-aba--vagas" role="tabpanel" aria-labelledby="aba-vagas" hidden>
         <section id="resumo" class="painel resumo" aria-labelledby="titulo-resumo" hidden>
           <h2 id="titulo-resumo" class="painel__titulo">Resumo da análise</h2>
           <div class="resumo__blocos">

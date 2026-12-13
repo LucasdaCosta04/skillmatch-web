@@ -52,7 +52,20 @@ export const elementos = Object.freeze({
   btnTema: obter("btn-tema"),
   filtroModalidade: /** @type {HTMLSelectElement} */ (obter("filtro-modalidade")),
   ordenacao: /** @type {HTMLSelectElement} */ (obter("ordenacao")),
+  listaAbas: obter("abas"),
 });
+
+/**
+ * Abas na ordem visual (usada na navegação por setas). Cada aba aponta o
+ * painel que controla via `aria-controls`.
+ * @type {ReadonlyArray<{nome: "perfil" | "vagas", aba: HTMLElement, painel: HTMLElement}>}
+ */
+export const ABAS = Object.freeze(
+  /** @type {const} */ (["perfil", "vagas"]).map((nome) => {
+    const aba = obter(`aba-${nome}`);
+    return Object.freeze({ nome, aba, painel: obter(/** @type {string} */ (aba.getAttribute("aria-controls"))) });
+  }),
+);
 
 const estadoVagas = obter("estado-vagas");
 const listaVagas = obter("lista-vagas");
@@ -420,6 +433,36 @@ export function limparFormulario() {
   elementos.form.reset();
   limparErrosFormulario();
   /** @type {HTMLElement} */ (elementos.form.elements.namedItem("nome")).focus();
+}
+
+// ---------------------------------------------------------------------------
+// Abas
+// ---------------------------------------------------------------------------
+
+/**
+ * Ativa uma aba (padrão WAI-ARIA Tabs): atualiza `aria-selected`, o
+ * `tabindex` móvel (só a aba ativa entra na ordem do Tab) e o `hidden`
+ * dos painéis. Nome desconhecido é ignorado.
+ *
+ * @param {"perfil" | "vagas"} abaAtiva
+ * @param {{focar?: boolean}} [opcoes] `focar: true` move o foco para a aba
+ *   (navegação por teclado).
+ */
+export function alternarAba(abaAtiva, { focar = false } = {}) {
+  if (!ABAS.some(({ nome }) => nome === abaAtiva)) return;
+
+  for (const { nome, aba, painel } of ABAS) {
+    const ativa = nome === abaAtiva;
+    aba.setAttribute("aria-selected", String(ativa));
+    aba.tabIndex = ativa ? 0 : -1;
+    painel.hidden = !ativa;
+    if (ativa && focar) aba.focus();
+  }
+}
+
+/** @returns {"perfil" | "vagas"} Nome da aba ativa. */
+export function abaAtual() {
+  return (ABAS.find(({ aba }) => aba.getAttribute("aria-selected") === "true") ?? ABAS[0]).nome;
 }
 
 // ---------------------------------------------------------------------------
