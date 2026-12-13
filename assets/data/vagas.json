@@ -1,0 +1,81 @@
+{
+  "versao": 1,
+  "vagas": [
+    {
+      "id": "fe-jr-001",
+      "tipo": "frontend",
+      "titulo": "Desenvolvedor(a) Front-end Júnior",
+      "empresa": "Aurora Sistemas",
+      "modalidade": "remoto",
+      "localizacao": "Brasil",
+      "senioridade": "junior",
+      "salario": { "min": 3000, "max": 4000 },
+      "experienciaMinimaMeses": 6,
+      "stackPrincipal": "javascript",
+      "requisitos": ["JavaScript", "HTML", "CSS", "Git"]
+    },
+    {
+      "id": "fe-jr-002",
+      "tipo": "frontend",
+      "titulo": "Desenvolvedor(a) React Júnior",
+      "empresa": "Cobalto Digital",
+      "modalidade": "hibrido",
+      "localizacao": "Belo Horizonte - MG",
+      "senioridade": "junior",
+      "salario": { "min": 3500, "max": 4500 },
+      "experienciaMinimaMeses": 12,
+      "stackPrincipal": "react",
+      "requisitos": ["React", "JavaScript", "HTML", "CSS", "Git"]
+    },
+    {
+      "id": "est-003",
+      "tipo": "geral",
+      "titulo": "Estágio em Desenvolvimento Web",
+      "empresa": "Pixel Norte",
+      "modalidade": "presencial",
+      "localizacao": "Recife - PE",
+      "senioridade": "estagio",
+      "salario": { "min": 1500, "max": 1800 },
+      "experienciaMinimaMeses": 0,
+      "requisitos": ["HTML", "CSS", "JavaScript", "Figma"]
+    },
+    {
+      "id": "fe-jr-004",
+      "tipo": "geral",
+      "titulo": "Desenvolvedor(a) Web Júnior",
+      "empresa": "Ventura Labs",
+      "modalidade": "remoto",
+      "localizacao": "Brasil",
+      "senioridade": "junior",
+      "salario": { "min": 2800, "max": 3600 },
+      "experienciaMinimaMeses": 6,
+      "requisitos": ["JavaScript", "Git", "TypeScript", "HTML"]
+    },
+    {
+      "id": "fe-jr-005",
+      "tipo": "frontend",
+      "titulo": "Desenvolvedor(a) Front-end Júnior (TypeScript)",
+      "empresa": "Raiz Software",
+      "modalidade": "hibrido",
+      "localizacao": "São Paulo - SP",
+      "senioridade": "junior",
+      "salario": null,
+      "experienciaMinimaMeses": 12,
+      "stackPrincipal": "typescript",
+      "requisitos": ["TypeScript", "React", "Testes", "JavaScript"]
+    },
+    {
+      "id": "est-006",
+      "tipo": "frontend",
+      "titulo": "Estágio em Front-end (UI e Acessibilidade)",
+      "empresa": "Faro Tecnologia",
+      "modalidade": "presencial",
+      "localizacao": "Curitiba - PR",
+      "senioridade": "estagio",
+      "salario": { "min": 1800, "max": 2200 },
+      "experienciaMinimaMeses": 0,
+      "stackPrincipal": "css",
+      "requisitos": ["CSS", "HTML", "Sass", "Acessibilidade"]
+    }
+  ]
+}
