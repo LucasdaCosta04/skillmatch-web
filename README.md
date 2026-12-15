@@ -7,8 +7,8 @@ Tudo roda no navegador: sem cadastro, sem servidor e sem enviar dados a terceiro
 | | |
 |---|---|
 | **Demonstração ao vivo** | https://lucasdacosta04.github.io/skillmatch-web/ |
-| **Quadro Kanban (Trello)** | `[Inserir link público do Trello aqui]` |
-| **Vídeo de apresentação** | `[Inserir link do vídeo no Google Drive/YouTube aqui]` |
+| **Quadro Kanban (Trello)** | https://trello.com/b/MhEmhQkD/skillmatch-web |
+| **Vídeo de apresentação** | https://youtu.be/vBsxBlK1CrM |
 | **Documento de arquitetura** | [`docs/arquitetura.md`](docs/arquitetura.md) |
 
 ---
